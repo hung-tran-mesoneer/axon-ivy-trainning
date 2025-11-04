@@ -1,0 +1,18 @@
+ProductEntity #class
+true #isEntity
+pizza.store #namespace
+products #dbTableName
+id Integer #field
+id Identifier #fieldComment
+id PERSISTENT #fieldModifier
+id ID #fieldModifier
+id GENERATED #fieldModifier
+name String #field
+name PERSISTENT #fieldModifier
+price Integer #field
+price PERSISTENT #fieldModifier
+categoryId String #field
+categoryId category_id #dbFieldName
+categoryId PERSISTENT #fieldModifier
+quantity Integer #field
+quantity PERSISTENT #fieldModifier

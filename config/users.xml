@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<userConfig>
+    <user>
+        <username>hungtt</username>
+        <password>111111</password>
+    </user>
+    <user>
+        <username>receptionist1</username>
+        <password>111111</password>
+        <fullName>The Receptionist 01</fullName>
+        <role>receptionist</role>
+    </user>
+    <user>
+        <username>chef1</username>
+        <password>111111</password>
+        <fullName>The Chef 01</fullName>
+        <role>chef</role>
+    </user>
+    <user>
+        <username>delivery1</username>
+        <password>111111</password>
+        <fullName>The Delivery 01</fullName>
+        <role>delivery</role>
+    </user>
+</userConfig>

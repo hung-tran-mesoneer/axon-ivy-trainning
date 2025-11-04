@@ -1,0 +1,146 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+	<title>LE PIZZA STORE - Pending Orders</title>
+	<style>
+body {
+	background: #fff8f0;
+	font-family: "Segoe UI", sans-serif;
+	padding: 20px;
+}
+
+h2 {
+	text-align: center;
+	color: #222;
+}
+
+.user-info {
+	text-align: right;
+	margin-bottom: 10px;
+	font-weight: bold;
+	color: #555;
+}
+
+.table-container {
+	background: white;
+	padding: 20px;
+	border-radius: 10px;
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+#title-store {
+	text-align: center;
+	color: #d32f2f;
+	margin-bottom: 10px;
+	font-size: 28px;
+	letter-spacing: 1px;
+}
+</style>
+</h:head>
+
+<h:body>
+	<div style="display: flex; justify-content: flex-end;">
+		<h:outputText value="#{sessionScope.user.getFullName()}" />
+	</div>
+	<h2 id="title-store">LE PIZZA STORE</h2>
+
+	<h2>Confirmed Orders</h2>
+
+	<div class="table-container">
+		<h:form id="orderForm">
+			
+			<p:growl id="growl" showDetail="true" life="4000" />
+			
+			<!-- Search Bar -->
+			<div style="display: flex; gap: 10px; margin-bottom: 10px; justify-content: flex-start;">
+				<p:inputText id="searchInputName" value="#{data.nameSearching}"
+					placeholder="Search by customer name..."
+					autocomplete="off"
+					style="width:250px" />
+				
+				<p:inputText id="searchInput" value="#{data.phoneSearching}"
+					placeholder="Search by customer phone..."
+					autocomplete="off"
+					style="width:250px" />	
+			</div>
+			
+			<div style="display: flex; gap: 10px; margin-bottom: 10px; justify-content: flex-end;">
+				<div>
+					<p:commandButton value="Search" actionListener="#{logic.fetchPendingOrders}"
+						update="orderTable"
+						styleClass="p-button-primary p-button-sm" 
+						oncomplete="PF('orderTableWidget').paginator.setPage(0)" />
+
+ 				<p:commandButton value="Reset" actionListener="#{logic.resetSearch}"
+						update="orderTable searchInput searchInputName"
+						styleClass="p-button-primary p-button-sm" 
+						oncomplete="PF('orderTableWidget').paginator.setPage(0)" />
+				</div>
+			</div>
+
+			<p:dataTable 
+				 id="orderTable" 
+				 value="#{data.orders}" 
+				 var="order"
+	             paginator="true" rows="5" style="width:100%"
+	             widgetVar="orderTableWidget"
+	             rowsPerPageTemplate="5,10,20,50"
+	             paginatorPosition="bottom"
+	             scrollable="true" 
+	             scrollHeight="330"
+             >
+             	<p:growl id="growl" showDetail="true" life="4000" />
+				<p:column headerText="Order No" style="width: 100px;">
+					<h:outputText value="#{order.id}" />
+				</p:column>
+
+				<p:column headerText="Items" width="200px;">
+					<ui:repeat value="#{order.orderItems}" var="item"
+						varStatus="status">
+						<h:outputText
+							value="#{item.product.name} - #{item.product.price} x #{item.quantity}" />
+						<br />
+					</ui:repeat>
+				</p:column>
+
+				<p:column headerText="Date">
+					<h:outputText value="#{order.createAt}"
+						converter="localDateTimeConverter" />
+				</p:column>
+
+				<p:column headerText="Name">
+					<h:outputText value="#{order.customerName}" />
+				</p:column>
+
+				<p:column headerText="Phone Number">
+					<h:outputText value="#{order.phone}" />
+				</p:column>
+				
+				<p:column headerText="Address">
+					<h:outputText value="#{order.address}" />
+				</p:column>
+
+				<p:column headerText="Total Price">
+					<h:outputText value="#{order.totalPrice}">
+						<f:convertNumber type="currency" currencySymbol="$" />
+					</h:outputText>
+				</p:column>
+
+				<p:column headerText="Action"
+					style="text-align: center;">
+					<div style="display: flex; justify-content: center; gap: 8px;">
+						<p:commandButton value="Confirm"
+							action="#{logic.confirmOrder(order)}" update="@form :orderForm:growl"
+							styleClass="p-button-success p-button-sm" />
+					</div>
+				</p:column>
+			</p:dataTable>
+			
+		</h:form>
+	</div>
+</h:body>
+</html>

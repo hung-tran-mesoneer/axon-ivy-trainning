@@ -1,0 +1,21 @@
+OrderItemEntity #class
+true #isEntity
+pizza.store #namespace
+order_items #dbTableName
+id Integer #field
+id Identifier #fieldComment
+id PERSISTENT #fieldModifier
+id ID #fieldModifier
+id GENERATED #fieldModifier
+quantity Integer #field
+quantity PERSISTENT #fieldModifier
+order pizza.store.OrderEntity #field
+order order_id #dbFieldName
+order PERSISTENT #fieldModifier
+order MANY_TO_ONE #fieldAssociation
+order #fieldCascadeTypes
+product pizza.store.ProductEntity #field
+product product_id #dbFieldName
+product PERSISTENT #fieldModifier
+product MANY_TO_ONE #fieldAssociation
+product #fieldCascadeTypes

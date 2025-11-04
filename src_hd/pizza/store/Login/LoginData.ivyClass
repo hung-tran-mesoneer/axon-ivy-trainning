@@ -1,0 +1,12 @@
+LoginData #class
+pizza.store.Login #namespace
+username String #field
+username PERSISTENT #fieldModifier
+password String #field
+password PERSISTENT #fieldModifier
+message String #field
+message PERSISTENT #fieldModifier
+success Boolean #field
+success PERSISTENT #fieldModifier
+roles List<String> #field
+roles PERSISTENT #fieldModifier

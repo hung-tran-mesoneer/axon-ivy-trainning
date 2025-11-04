@@ -1,0 +1,10 @@
+ConfirmedOrderData #class
+pizza.store.ConfirmedOrder #namespace
+orders List<pizza.store.OrderEntity> #field
+orders PERSISTENT #fieldModifier
+currentOrder pizza.store.OrderEntity #field
+currentOrder PERSISTENT #fieldModifier
+nameSearching String #field
+nameSearching PERSISTENT #fieldModifier
+phoneSearching String #field
+phoneSearching PERSISTENT #fieldModifier

@@ -1,0 +1,189 @@
+{
+  "format" : "10.0.0",
+  "id" : "19A3319FB5F39A3B",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "pizza.store.DeliveryOrder.DeliveryOrderData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start()",
+      "config" : {
+        "callSignature" : "start",
+        "guid" : "19A3319FB622A03B"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : { "id" : "f10", "to" : "f9" }
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19A3319FB78C9A0C"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : { "id" : "f5", "to" : "f4" }
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "confirmOrder(OrderEntity)",
+      "config" : {
+        "callSignature" : "confirmOrder",
+        "input" : {
+          "params" : [
+            { "name" : "order", "type" : "pizza.store.OrderEntity" }
+          ],
+          "map" : {
+            "out.currentOrder" : "param.order"
+          }
+        },
+        "guid" : "19A331B623648BCD"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 224 }
+      },
+      "connect" : { "id" : "f12", "to" : "f11" }
+    }, {
+      "id" : "f7",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 472, "y" : 224 }
+      }
+    }, {
+      "id" : "f9",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.COOKED.name(), in.phoneSearching, in.nameSearching);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : { "id" : "f2", "to" : "f1" }
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "orderService.updateOrder(in.currentOrder, OrderStatus.DELIVERED.name());",
+            "",
+            "in.orders = orderService.getAllOrder(OrderStatus.COOKED.name(), in.phoneSearching, in.nameSearching);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 296, "y" : 224 }
+      },
+      "connect" : { "id" : "f8", "to" : "f7" }
+    }, {
+      "id" : "f13",
+      "type" : "HtmlDialogEventStart",
+      "name" : "fetchPendingOrders",
+      "config" : {
+        "guid" : "19A39C4C58A30F54"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 320 }
+      },
+      "connect" : { "id" : "f20", "to" : "f19" }
+    }, {
+      "id" : "f14",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 472, "y" : 320 }
+      }
+    }, {
+      "id" : "f16",
+      "type" : "HtmlDialogEventStart",
+      "name" : "resetSearch",
+      "config" : {
+        "guid" : "19A39C4D33574CBE"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 432 }
+      },
+      "connect" : { "id" : "f22", "to" : "f21" }
+    }, {
+      "id" : "f17",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 472, "y" : 432 }
+      }
+    }, {
+      "id" : "f19",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.COOKED.name(), in.phoneSearching, in.nameSearching);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 296, "y" : 320 }
+      },
+      "connect" : { "id" : "f15", "to" : "f14" }
+    }, {
+      "id" : "f21",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.COOKED.name(), \"\", \"\");",
+            "",
+            "in.phoneSearching = \"\";",
+            "in.nameSearching = \"\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 296, "y" : 432 }
+      },
+      "connect" : { "id" : "f18", "to" : "f17" }
+    } ]
+}

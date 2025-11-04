@@ -1,0 +1,39 @@
+{
+  "format" : "10.0.0",
+  "id" : "19A23F401BCB9F87",
+  "config" : {
+    "data" : "pizza.store.Data"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start.ivp",
+      "config" : {
+        "callSignature" : "start",
+        "outLink" : "start.ivp",
+        "case" : { }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 152 }
+      },
+      "connect" : { "id" : "f2", "to" : "f3" }
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 376, "y" : 152 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "name" : "HelloWorld",
+      "config" : {
+        "dialogId" : "pizza.store.HelloWorld",
+        "startMethod" : "start()"
+      },
+      "visual" : {
+        "at" : { "x" : 240, "y" : 152 }
+      },
+      "connect" : { "id" : "f4", "to" : "f1" }
+    } ]
+}

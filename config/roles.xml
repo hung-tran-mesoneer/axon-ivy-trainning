@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<role>
+    <identifier>Everybody</identifier>
+    <role>
+        <identifier>receptionist</identifier>
+        <displayName>Receptionist</displayName>
+    </role>
+    <role>
+        <identifier>chef</identifier>
+        <displayName>Chef</displayName>
+    </role>
+    <role>
+        <identifier>delivery</identifier>
+        <displayName>Delivery</displayName>
+    </role>
+</role>

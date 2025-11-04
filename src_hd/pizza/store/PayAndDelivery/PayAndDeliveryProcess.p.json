@@ -1,0 +1,152 @@
+{
+  "format" : "10.0.0",
+  "id" : "19A240C3630DBC77",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "pizza.store.PayAndDelivery.PayAndDeliveryData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(List<ProductEntity>,List<ProductEntity>)",
+      "config" : {
+        "callSignature" : "start",
+        "input" : {
+          "params" : [
+            { "name" : "pizzas", "type" : "List<pizza.store.ProductEntity>" },
+            { "name" : "drinks", "type" : "List<pizza.store.ProductEntity>" }
+          ],
+          "map" : {
+            "out.selectedDrinks" : "param.drinks",
+            "out.selectedPizzas" : "param.pizzas",
+            "out.selectedProducts" : "param.pizzas"
+          }
+        },
+        "guid" : "19A240C3630E0971"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : { "id" : "f7", "to" : "f6" }
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 472, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19A240C36327B663"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : { "id" : "f5", "to" : "f4" }
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "in.selectedProducts = in.selectedPizzas;",
+            "in.selectedProducts.addAll(in.selectedDrinks);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 288, "y" : 64 }
+      },
+      "connect" : { "id" : "f2", "to" : "f1" }
+    }, {
+      "id" : "f8",
+      "type" : "HtmlDialogEventStart",
+      "name" : "confirmOrder",
+      "config" : {
+        "guid" : "19A2A289986FB7CC"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 224 }
+      },
+      "connect" : { "id" : "f12", "to" : "f11" }
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.MessageUtils;",
+            "import pizza.store.ProductEntity;",
+            "import pizza.store.OrderEntity;",
+            "import com.mesoneer.pizzastore.payments.PayAndDeliveryService;",
+            "",
+            "PayAndDeliveryService payAndDeliveryService = new PayAndDeliveryService();",
+            "payAndDeliveryService.confirmOrder(in.customerName, in.phone, in.address, in.selectedProducts);",
+            "payAndDeliveryService.showSuccessOrder();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 224 }
+      },
+      "connect" : { "id" : "f9", "to" : "f18" }
+    }, {
+      "id" : "f13",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "updateQuantity(ProductEntity)",
+      "config" : {
+        "callSignature" : "updateQuantity",
+        "input" : {
+          "params" : [
+            { "name" : "product", "type" : "pizza.store.ProductEntity" }
+          ],
+          "map" : {
+            "out.currentProduct" : "param.product"
+          }
+        },
+        "guid" : "19A2A47E94842270"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 320 }
+      },
+      "connect" : { "id" : "f17", "to" : "f16" }
+    }, {
+      "id" : "f14",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 432, "y" : 320 }
+      }
+    }, {
+      "id" : "f16",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.payments.PayAndDeliveryService;",
+            "",
+            "PayAndDeliveryService payAndDeliveryService = new PayAndDeliveryService();",
+            "",
+            "in.selectedProducts = payAndDeliveryService.updateQuantity(in.selectedProducts, in.currentProduct);;"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 272, "y" : 320 }
+      },
+      "connect" : { "id" : "f15", "to" : "f14" }
+    }, {
+      "id" : "f18",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 432, "y" : 224 }
+      }
+    } ]
+}

@@ -1,0 +1,118 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+  <title>LE PIZZA STORE - Login</title>
+  <style>
+    body {
+      background-color: #fff8f0;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      text-align: center;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    .error-message {
+      color: #a94442;
+      background: #f2dede;
+      border: 1px solid #ebccd1;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-icon {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .login-button {
+      width: 100%;
+      background: #000;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-button:hover {
+      background: #333;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .form-field {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .form-field label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</h:head>
+
+<h:body>
+  <h:form>
+    <div class="login-container">
+      <h2>LE PIZZA STORE</h2>
+
+      <!-- Display custom message -->
+		<p:outputPanel id="msgPanel">
+		    <h:panelGroup rendered="#{not empty data.message}">
+		        <div class="error-message">
+		            <span class="error-icon">⚠️</span>
+		            #{data.message}
+		        </div>
+		    </h:panelGroup>
+		</p:outputPanel>
+
+      <div class="form-field">
+        <h:outputLabel for="username" value="Username" />
+        <h:inputText id="username" value="#{data.username}" required="true" />
+      </div>
+
+      <div class="form-field">
+        <h:outputLabel for="password" value="Password" />
+        <h:inputSecret id="password" value="#{data.password}" required="true" />
+      </div>
+
+      <p:commandButton value="Login"
+                 actionListener="#{logic.login}"
+                 styleClass="login-button"
+                 update="msgPanel" />
+    </div>
+  </h:form>
+</h:body>
+</html>

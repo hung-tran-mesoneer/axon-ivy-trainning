@@ -1,0 +1,12 @@
+ChoosePizzaData #class
+pizza.store.ChoosePizza #namespace
+pizzaObjects List<pizza.store.ProductEntity> #field
+pizzaObjects PERSISTENT #fieldModifier
+selectedPizza pizza.store.ProductEntity #field
+selectedPizza PERSISTENT #fieldModifier
+selectedPizzas List<pizza.store.ProductEntity> #field
+selectedPizzas PERSISTENT #fieldModifier
+error String #field
+error PERSISTENT #fieldModifier
+isSelectedPizza Boolean #field
+isSelectedPizza PERSISTENT #fieldModifier

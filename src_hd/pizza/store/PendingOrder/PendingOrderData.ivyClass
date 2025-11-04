@@ -1,0 +1,16 @@
+PendingOrderData #class
+pizza.store.PendingOrder #namespace
+pendingOrders List<pizza.store.OrderEntity> #field
+pendingOrders PERSISTENT #fieldModifier
+currentOrder pizza.store.OrderEntity #field
+currentOrder PERSISTENT #fieldModifier
+caculatedOrder pizza.store.OrderEntity #field
+caculatedOrder PERSISTENT #fieldModifier
+sumPrice Double #field
+sumPrice PERSISTENT #fieldModifier
+phoneSearching String #field
+phoneSearching PERSISTENT #fieldModifier
+nameSearching String #field
+nameSearching PERSISTENT #fieldModifier
+createAtSearching java.time.LocalDateTime #field
+createAtSearching PERSISTENT #fieldModifier

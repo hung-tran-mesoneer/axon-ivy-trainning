@@ -1,0 +1,18 @@
+Data #class
+pizza.store #namespace
+pizzas List<pizza.store.ProductEntity> #field
+pizzas PERSISTENT #fieldModifier
+drinks List<pizza.store.ProductEntity> #field
+drinks PERSISTENT #fieldModifier
+customerName String #field
+customerName PERSISTENT #fieldModifier
+phone String #field
+phone PERSISTENT #fieldModifier
+address String #field
+address PERSISTENT #fieldModifier
+role List<String> #field
+role PERSISTENT #fieldModifier
+orders List<com.mesoneer.pizzastore.entities.Order> #field
+orders PERSISTENT #fieldModifier
+user ch.ivyteam.ivy.security.internal.User #field
+user PERSISTENT #fieldModifier

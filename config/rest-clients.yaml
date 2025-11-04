@@ -1,0 +1,18 @@
+RestClients:
+  #This is the API specification made for the PizzaStore Online kata (used for training or practicing in ubitec).
+  #
+  #**NOT IN SCOPE**:
+  #- Authorization
+  #- Pagination
+  #
+  #
+  #**References**:
+  #  - https://ubitecag.atlassian.net/wiki/spaces/DEV/pages/1324024135/Axon.ivy+Kata+-+PizzaStore+Online
+  pizza_store_rest (PizzaStore Online API):
+    UUID: dece9b2e-1d9a-41b0-8945-566659e2565c
+    Url: https://raw.githubusercontent.com/
+    Features:
+    - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
+    OpenAPI:
+      SpecUrl: https://raw.githubusercontent.com/ubitechq/pizzastore-online-open-api/master/pizzastore-online-openapi.yaml
+      Namespace: com.githubusercontent.raw.client

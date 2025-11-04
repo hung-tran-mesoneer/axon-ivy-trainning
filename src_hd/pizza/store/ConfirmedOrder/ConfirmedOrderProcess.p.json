@@ -1,0 +1,197 @@
+{
+  "format" : "10.0.0",
+  "id" : "19A2E19FB724078D",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "pizza.store.ConfirmedOrder.ConfirmedOrderData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start(List<Order>)",
+      "config" : {
+        "callSignature" : "start",
+        "guid" : "19A2E19FB732A2FD",
+        "input" : {
+          "params" : [
+            { "name" : "orders", "type" : "List<com.mesoneer.pizzastore.entities.Order>" }
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : { "id" : "f7", "to" : "f6" }
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19A2E19FB73684A0"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : { "id" : "f5", "to" : "f4" }
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.CONFIRMED.name(), \"\", \"\");",
+            "",
+            "// in.pendingOrders = ivy.persistence.pizza_store.findAll(OrderEntity.class);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : { "id" : "f2", "to" : "f1" }
+    }, {
+      "id" : "f11",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "confirmOrder(OrderEntity)",
+      "config" : {
+        "callSignature" : "confirmOrder",
+        "input" : {
+          "params" : [
+            { "name" : "order", "type" : "pizza.store.OrderEntity" }
+          ],
+          "map" : {
+            "out.currentOrder" : "param.order"
+          }
+        },
+        "guid" : "19A331DFD5EA4410"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 288 }
+      },
+      "connect" : { "id" : "f9", "to" : "f8" }
+    }, {
+      "id" : "f12",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 544, "y" : 288 }
+      }
+    }, {
+      "id" : "f8",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "orderService.updateOrder(in.currentOrder, OrderStatus.COOKED.name());",
+            "",
+            "in.orders = orderService.getAllOrder(OrderStatus.CONFIRMED.name(), in.phoneSearching, in.nameSearching);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 328, "y" : 288 }
+      },
+      "connect" : { "id" : "f10", "to" : "f12" }
+    }, {
+      "id" : "f16",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "resetSearch()",
+      "config" : {
+        "callSignature" : "resetSearch",
+        "guid" : "19A39BB4A33A2761"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 448 }
+      },
+      "connect" : { "id" : "f20", "to" : "f19" }
+    }, {
+      "id" : "f17",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 432, "y" : 448 }
+      }
+    }, {
+      "id" : "f13",
+      "type" : "HtmlDialogEventStart",
+      "name" : "fetchPendingOrders",
+      "config" : {
+        "guid" : "19A39BBBB3DB9012"
+      },
+      "visual" : {
+        "at" : { "x" : 88, "y" : 552 }
+      },
+      "connect" : { "id" : "f22", "to" : "f21" }
+    }, {
+      "id" : "f14",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 432, "y" : 552 }
+      }
+    }, {
+      "id" : "f19",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.CONFIRMED.name(), \"\", \"\");",
+            "",
+            "in.phoneSearching = \"\";",
+            "in.nameSearching = \"\";"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 248, "y" : 448 }
+      },
+      "connect" : { "id" : "f18", "to" : "f17" }
+    }, {
+      "id" : "f21",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import com.mesoneer.pizzastore.shared.OrderStatus;",
+            "import com.mesoneer.pizzastore.orders.OrderService;",
+            "import java.util.Arrays;",
+            "import pizza.store.OrderEntity;",
+            "",
+            "OrderService orderService = new OrderService();",
+            "in.orders = orderService.getAllOrder(OrderStatus.CONFIRMED.name(), in.phoneSearching, in.nameSearching);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 248, "y" : 552 }
+      },
+      "connect" : { "id" : "f15", "to" : "f14" }
+    } ]
+}

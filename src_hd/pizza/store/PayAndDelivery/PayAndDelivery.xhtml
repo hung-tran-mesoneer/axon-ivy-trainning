@@ -1,0 +1,195 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:ic="http://ivyteam.ch/jsf/component"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:pe="http://primefaces.org/ui/extensions">
+
+<h:head>
+	<title>LE PIZZA STORE - Pay and Delivery</title>
+	<style>
+body {
+	font-family: 'Poppins', sans-serif;
+	background: #fff9f5;
+	margin: 0;
+	padding: 0;
+	height: auto;
+	padding: 40px 0;
+	display: block;
+}
+
+.page-container {
+	max-width: 700px;
+	margin: 0 auto;
+	background: #ffffff;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	border-radius: 15px;
+	padding: 40px;
+}
+
+h2 {
+	text-align: center;
+	color: #d32f2f;
+	margin-bottom: 10px;
+	font-size: 28px;
+	letter-spacing: 1px;
+}
+
+h3 {
+	text-align: center;
+	color: #555;
+	margin-bottom: 30px;
+}
+
+.steps-container {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 40px;
+}
+
+.simple-steps .ui-steps-number {
+	display: none !important;
+}
+
+.simple-steps .ui-steps-item {
+	pointer-events: none;
+}
+
+.simple-steps .ui-steps-title {
+	font-weight: 600;
+	color: #666;
+}
+
+.simple-steps .ui-state-highlight .ui-steps-title {
+	color: #d32f2f;
+	font-weight: 700;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	row-gap: 20px;
+}
+
+label {
+	font-weight: 600;
+	color: #444;
+}
+
+.p-inputtext {
+	width: 100%;
+	border-radius: 8px !important;
+	padding: 10px !important;
+}
+
+.order-btn {
+	display: flex;
+	justify-content: center;
+	margin-top: 30px;
+}
+
+.order-btn .ui-button {
+	background-color: #d32f2f !important;
+	border: none !important;
+	font-weight: bold;
+	padding: 12px 30px;
+	border-radius: 8px;
+	transition: background-color 0.3s ease;
+}
+
+.order-btn .ui-button:hover {
+	background-color: #b71c1c !important;
+}
+</style>
+</h:head>
+
+<h:body>
+	<h:form>
+		<div class="page-container">
+			<h2>LE PIZZA STORE</h2>
+
+			<!-- Progress Steps -->
+			<div class="steps-container">
+				<p:steps activeIndex="2" styleClass="simple-steps">
+					<p:menuitem value="(1) Choose Pizza" />
+					<p:menuitem value="(2) Choose Drinks" />
+					<p:menuitem value="(3) Pay and Delivery" />
+				</p:steps>
+			</div>
+
+			<div class="form-grid">
+				<!-- Name -->
+				<h:outputLabel value="Name:" for="name" />
+				<p:inputText id="name" value="#{data.customerName}"
+					placeholder="Enter your name" required="true"
+					requiredMessage="Name is required">
+					<p:ajax event="blur" update="name nameMsg" process="@this" />
+				</p:inputText>
+				<p:message for="name" id="nameMsg" />
+
+				<!-- Phone -->
+				<h:outputLabel value="Phone" for="phone" />
+				<p:inputText id="phone" value="#{data.phone}"
+					placeholder="Enter your phone number" required="true"
+					requiredMessage="Phone number is required">
+					<p:ajax event="blur" update="phone phoneMsg" process="@this" />
+				</p:inputText>
+				<p:message for="phone" id="phoneMsg" />
+
+				<!-- Address -->
+				<h:outputLabel value="Deliver to:" for="address" />
+				<p:inputText id="address" value="#{data.address}"
+					placeholder="Enter your address" required="true"
+					requiredMessage="Address is required">
+					<p:ajax event="blur" update="address addressMsg" process="@this" />
+				</p:inputText>
+				<p:message for="address" id="addressMsg" />
+			</div>
+
+			<!-- Selected Products Table -->
+			<div class="table-container">
+				<h3>Your Selected Products</h3>
+
+				<p:dataTable value="#{data.selectedProducts}" var="product"
+					paginator="true" rows="5" emptyMessage="No products selected."
+					style="margin-top:10px; border-radius:10px; overflow:hidden;"
+					paginatorPosition="bottom" editable="true">
+
+					<p:column headerText="Product Name">
+						<h:outputText value="#{product.name}" />
+					</p:column>
+
+					<p:column headerText="Price ($)">
+						<h:outputText value="#{product.price}">
+							<f:convertNumber type="currency" currencySymbol="$" />
+						</h:outputText>
+					</p:column>
+
+					<p:column headerText="Quantity">
+						<p:spinner value="#{product.quantity}" min="1" max="20"
+							stepFactor="1">
+							<p:ajax event="change"
+								listener="#{logic.updateQuantity(product)}" update="rowPanel" />
+						</p:spinner>
+					</p:column>
+
+					<p:column headerText="Total ($)">
+						<p:outputPanel id="rowPanel">
+							<h:outputText value="#{product.price * product.quantity}">
+								<f:convertNumber type="currency" currencySymbol="$" />
+							</h:outputText>
+						</p:outputPanel>
+					</p:column>
+
+				</p:dataTable>
+			</div>
+
+			<div class="order-btn">
+				<p:commandButton value="Order Now" update="@form" process="@form"
+					actionListener="#{logic.confirmOrder}" />
+			</div>
+		</div>
+	</h:form>
+</h:body>
+</html>

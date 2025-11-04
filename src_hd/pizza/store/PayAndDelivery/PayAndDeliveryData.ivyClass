@@ -1,0 +1,16 @@
+PayAndDeliveryData #class
+pizza.store.PayAndDelivery #namespace
+customerName String #field
+customerName PERSISTENT #fieldModifier
+phone String #field
+phone PERSISTENT #fieldModifier
+address String #field
+address PERSISTENT #fieldModifier
+selectedProducts List<pizza.store.ProductEntity> #field
+selectedProducts PERSISTENT #fieldModifier
+selectedPizzas List<pizza.store.ProductEntity> #field
+selectedPizzas PERSISTENT #fieldModifier
+selectedDrinks List<pizza.store.ProductEntity> #field
+selectedDrinks PERSISTENT #fieldModifier
+currentProduct pizza.store.ProductEntity #field
+currentProduct PERSISTENT #fieldModifier

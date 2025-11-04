@@ -1,0 +1,27 @@
+OrderEntity #class
+true #isEntity
+pizza.store #namespace
+orders #dbTableName
+id Integer #field
+id Identifier #fieldComment
+id PERSISTENT #fieldModifier
+id ID #fieldModifier
+id GENERATED #fieldModifier
+createAt java.sql.Timestamp #field
+createAt create_at #dbFieldName
+createAt PERSISTENT #fieldModifier
+status String #field
+status PERSISTENT #fieldModifier
+customerName String #field
+customerName customer_name #dbFieldName
+customerName PERSISTENT #fieldModifier
+phone String #field
+phone PERSISTENT #fieldModifier
+address String #field
+address PERSISTENT #fieldModifier
+orderItems List<pizza.store.OrderItemEntity> #field
+orderItems PERSISTENT #fieldModifier
+orderItems ONE_TO_MANY #fieldAssociation
+orderItems PERSIST MERGE #fieldCascadeTypes
+orderItems order #mappedByFieldName
+totalPrice Double #field

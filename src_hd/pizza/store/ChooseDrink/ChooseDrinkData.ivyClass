@@ -1,0 +1,14 @@
+ChooseDrinkData #class
+pizza.store.ChooseDrink #namespace
+drinks List<pizza.store.ProductEntity> #field
+drinks PERSISTENT #fieldModifier
+selectedDrink pizza.store.ProductEntity #field
+selectedDrink PERSISTENT #fieldModifier
+selectedPizzas List<pizza.store.ProductEntity> #field
+selectedPizzas PERSISTENT #fieldModifier
+selectedDrinks List<pizza.store.ProductEntity> #field
+selectedDrinks PERSISTENT #fieldModifier
+error String #field
+error PERSISTENT #fieldModifier
+isSelectedDrink Boolean #field
+isSelectedDrink PERSISTENT #fieldModifier

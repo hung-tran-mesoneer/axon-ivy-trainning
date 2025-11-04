@@ -1,0 +1,140 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+  <title>LE Pizza Store</title>
+  <style>
+    body {
+      background: #fff8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      color: #d35400;
+      padding-top: 30px;
+      letter-spacing: 1px;
+    }
+
+    .pizza-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px; /* gap between pizzas */
+      margin-top: 30px;
+    }
+
+    .pizza-button {
+      width: 160px;
+      height: 120px;
+      font-size: 16px;
+      background: #fff;
+      border: 2px solid #e67e22;
+      border-radius: 12px;
+      color: #d35400;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .pizza-button:hover {
+      background: #f39c12;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .next-button {
+      margin-top: 30px;
+      font-size: 18px;
+      background-color: #27ae60;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      padding: 12px 25px;
+      transition: background 0.3s;
+    }
+
+    .next-button:hover {
+      background-color: #2ecc71;
+    }
+
+    .steps-container {
+    display: flex;
+    	justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .simple-steps .ui-steps-number {
+      display: none !important;
+    }
+
+    .simple-steps .ui-steps-item {
+      pointer-events: none;
+    }
+
+    .simple-steps .ui-steps-title {
+      font-weight: 600;
+      color: #666;
+    }
+
+    .simple-steps .ui-state-highlight .ui-steps-title {
+      color: #d32f2f;
+      font-weight: 700;
+    }
+  </style>
+</h:head>
+
+<h:body>
+  <h:form id="pizzaForm">
+    <h2>LE PIZZA STORE</h2>
+
+    <!-- Horizontal Progress Steps -->
+    <div class="steps-container">
+      <p:steps activeIndex="1" styleClass="simple-steps">
+        <p:menuitem value="(1) Choose Pizza" />
+          <p:menuitem value="(2) Choose Drinks" />
+          <p:menuitem value="(3) Pay and Delivery" />
+      </p:steps>
+    </div>
+
+    <!-- Pizza Options -->
+    <div class="pizza-container">
+      <ui:repeat value="#{data.drinks}" var="drink">
+        <p:commandButton value="#{drink.name} - $#{drink.price}"
+                         styleClass="pizza-button"
+                         actionListener="#{logic.selectDrink(drink)}"
+                         update="@form" />
+      </ui:repeat>
+    </div>
+    
+    <!-- error message -->
+<!--     <h:panelGroup id="errorPanel">
+	    <h3 style="color:red;">#{data.error}</h3>
+	</h:panelGroup> -->
+	
+	<!-- error message -->
+	<p:growl id="growl" showDetail="true" life="4000" />
+    
+    <!-- Selected Drink -->
+    <h3 style="color:#d35400;">
+      Selected Drink: #{data.selectedDrink.name} - #{data.selectedDrink.price}
+    </h3>
+    
+    <!-- Selected Drink -->
+    <h3 style="color:#d35400;">
+      Selected Pizza: #{data.selectedPizzas[0].name} -  #{data.selectedPizzas[0].price}
+    </h3>
+
+		<!-- Next Button -->
+    <p:commandButton value="Next →"
+                     styleClass="next-button"
+                     actionListener="#{logic.close}" 
+                     update="growl"
+                     />
+  </h:form>
+</h:body>
+</html>
